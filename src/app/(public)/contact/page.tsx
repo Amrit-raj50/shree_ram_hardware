@@ -15,12 +15,17 @@ import {
   isPlaceholderValue,
 } from "@/lib/contact";
 import { getPublicSettings } from "@/lib/public-data";
+import { buildGoogleMapsUrls } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact & Visit",
-  description: `Address, opening hours, phone, and WhatsApp details for ${SHOP_NAME}.`,
+  title: "Contact & Visit — Godda, Jharkhand",
+  description: `Visit ${SHOP_NAME} at Dumuhi Chowk, Godda, Jharkhand 814133. Check opening hours, phone, WhatsApp, and Google Maps directions.`,
+  alternates: {
+    canonical: "/contact",
+  },
   openGraph: {
     title: `Contact & Visit | ${SHOP_NAME}`,
+    description: `Address, opening hours, phone, WhatsApp, and Google Maps directions for ${SHOP_NAME} in Godda, Jharkhand.`,
     siteName: SHOP_NAME,
     type: "website",
   },
@@ -35,7 +40,7 @@ async function ContactContent() {
   const hasHours = !isPlaceholderValue(settings.openingHours);
   const hasPhone = !isPlaceholderValue(settings.phone);
   const hasWhatsApp = !isPlaceholderValue(settings.whatsappNumber);
-  const hasMapLink = Boolean(settings.mapLink?.trim());
+  const { directionsUrl, embedUrl } = buildGoogleMapsUrls(settings);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12 space-y-8">
@@ -65,9 +70,9 @@ async function ContactContent() {
               ? settings.address
               : "[Placeholder: Shop address has not been added yet.]"}
           </p>
-          {hasMapLink ? (
+          {directionsUrl ? (
             <a
-              href={settings.mapLink}
+              href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
@@ -134,6 +139,44 @@ async function ContactContent() {
           ) : null}
         </div>
       </div>
+
+      {embedUrl ? (
+        <section className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+          <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-6 py-4">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Find Us on Google Maps
+              </h2>
+              {hasAddress ? (
+                <p className="text-xs sm:text-sm text-slate-600">
+                  {settings.address}
+                </p>
+              ) : null}
+            </div>
+            {directionsUrl ? (
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-amber-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-amber-700"
+              >
+                Get Directions
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            ) : null}
+          </div>
+          <div className="aspect-[16/9] w-full bg-slate-100">
+            <iframe
+              title={`${SHOP_NAME} Google Map`}
+              src={embedUrl}
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </section>
+      ) : null}
 
       <div className="pt-2">
         <Link

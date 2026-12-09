@@ -8,6 +8,7 @@ import { ItemImageGallery } from "@/components/store/ItemImageGallery";
 import { SHOP_NAME } from "@/lib/constants";
 import { formatTelHref, formatWhatsAppHref } from "@/lib/contact";
 import { getPublicItemBySlug, getPublicSettings } from "@/lib/public-data";
+import { buildProductJsonLd, serializeJsonLd } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -37,6 +38,9 @@ export async function generateMetadata({
   return {
     title: item.name,
     description,
+    alternates: {
+      canonical: `/items/${slug}`,
+    },
     openGraph: {
       title: `${item.name} | ${SHOP_NAME}`,
       description,
@@ -72,8 +76,14 @@ async function ItemDetailContent({
     item.price !== null &&
     item.mrp > item.price;
 
+  const productJsonLd = serializeJsonLd(buildProductJsonLd(item, settings));
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:py-10 space-y-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: productJsonLd }}
+      />
       <nav
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600"

@@ -17,13 +17,23 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: SHOP_NAME,
+    default: `${SHOP_NAME} | Hardware & Tools Store in Godda, Jharkhand`,
     template: `%s | ${SHOP_NAME}`,
   },
-  description: `Product catalog for ${SHOP_NAME}.`,
+  description: `${SHOP_NAME} at Dumuhi Chowk, Godda, Jharkhand (814133) — shop hand tools, power tools, plumbing, electrical, fasteners, and building hardware.`,
+  keywords: [
+    "Shree Ram Hardware",
+    "hardware store Godda",
+    "hardware shop Dumuhi Chowk",
+    "tools shop Godda Jharkhand",
+    "plumbing electrical hardware 814133",
+    "building materials Godda",
+  ],
   openGraph: {
-    title: SHOP_NAME,
+    title: `${SHOP_NAME} | Godda, Jharkhand`,
+    description: `Browse available tools, plumbing, electrical, and hardware supplies at ${SHOP_NAME}, Dumuhi Chowk, Godda, Jharkhand 814133.`,
     siteName: SHOP_NAME,
+    locale: "en_IN",
     type: "website",
   },
 };

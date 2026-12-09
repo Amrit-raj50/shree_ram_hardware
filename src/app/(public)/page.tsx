@@ -26,12 +26,15 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: SHOP_NAME,
+    absolute: `${SHOP_NAME} | Hardware, Tools & Plumbing Store in Godda`,
   },
-  description: `Browse available tools, hardware, plumbing, electrical, and building supplies at ${SHOP_NAME}.`,
+  description: `Browse available tools, hardware, plumbing, electrical, and building supplies at ${SHOP_NAME}, Dumuhi Chowk, Godda, Jharkhand 814133.`,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: SHOP_NAME,
-    description: `Browse available products and stock status at ${SHOP_NAME}.`,
+    title: `${SHOP_NAME} | Hardware Store in Godda, Jharkhand`,
+    description: `Browse available products and stock status at ${SHOP_NAME}, Dumuhi Chowk, Godda, Jharkhand.`,
     siteName: SHOP_NAME,
     type: "website",
   },
